@@ -1,6 +1,4 @@
-from pathlib import Path
-
-html = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -9,49 +7,21 @@ html = """<!DOCTYPE html>
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <style>
-    :root{
-      --bg:#f5f7fb; --card:#fff; --ink:#1f2937; --muted:#6b7280; --line:#dbe3ef;
-      --brand:#1d4ed8; --soft:#dbeafe; --shadow:0 12px 30px rgba(15,23,42,.08);
-    }
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-    .app{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
-    .sidebar{padding:20px;border-right:1px solid var(--line);background:linear-gradient(180deg,#eff6ff 0%,#fff 35%);position:sticky;top:0;height:100vh;overflow:auto}
-    .main{padding:22px;display:grid;gap:16px}
-    .card,.filter{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
-    .brand{padding:18px;margin-bottom:16px}
-    .brand h1{margin:0 0 8px;font-size:1.25rem}
-    .brand p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.45}
-    .filter{padding:16px;margin-bottom:14px}
-    .filter h2{margin:0 0 12px;font-size:1rem}
-    .field{margin-bottom:12px}
-    .field label{display:block;margin-bottom:6px;font-size:.84rem;color:var(--muted)}
-    .field select,.field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
-    .btns{display:flex;gap:8px;flex-wrap:wrap}
-    button{border:0;border-radius:12px;padding:10px 14px;cursor:pointer;font-size:.92rem}
-    .btn-primary{background:var(--brand);color:#fff}
-    .btn-secondary{background:#eef2ff;color:#312e81}
-    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
-    .panel{padding:18px}
-    .panel h3{margin:0 0 8px}
-    .sub{color:var(--muted);font-size:.9rem;margin:0;line-height:1.45}
-    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-    .chip{padding:7px 10px;border-radius:999px;background:var(--soft);color:#1e3a8a;font-size:.82rem}
-    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-    .metric{padding:16px}
-    .metric .label{font-size:.82rem;color:var(--muted);margin-bottom:8px;line-height:1.35}
-    .metric .value{font-size:1.45rem;font-weight:700;line-height:1.15}
-    .grid-1{display:grid;grid-template-columns:1fr;gap:16px}
-    #chartBar{height:620px}
-    .table-wrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:14px}
-    table{width:100%;min-width:1040px;border-collapse:collapse;background:#fff}
-    thead th{position:sticky;top:0;background:#eff6ff;border-bottom:1px solid var(--line);padding:10px;text-align:left;font-size:.84rem}
-    tbody td{padding:10px;border-bottom:1px solid #edf2f7;font-size:.9rem}
-    tbody tr:hover{background:#f8fbff}
-    .status{padding:12px 14px;border-radius:14px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412}
-    .ok{background:#ecfeff;border-color:#a5f3fc;color:#155e75}
-    .footer-note{font-size:.84rem;color:var(--muted);line-height:1.45}
-    code{background:#eef2ff;padding:1px 6px;border-radius:6px}
+    :root{--bg:#f5f7fb;--card:#fff;--ink:#1f2937;--muted:#6b7280;--line:#dbe3ef;--brand:#1d4ed8;--soft:#dbeafe;--shadow:0 12px 30px rgba(15,23,42,.08)}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    .app{display:grid;grid-template-columns:320px 1fr;min-height:100vh}.sidebar{padding:20px;border-right:1px solid var(--line);background:linear-gradient(180deg,#eff6ff 0%,#fff 35%);position:sticky;top:0;height:100vh;overflow:auto}
+    .main{padding:22px;display:grid;gap:16px}.card,.filter{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+    .brand{padding:18px;margin-bottom:16px}.brand h1{margin:0 0 8px;font-size:1.25rem}.brand p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.45}
+    .filter{padding:16px;margin-bottom:14px}.filter h2{margin:0 0 12px;font-size:1rem}.field{margin-bottom:12px}.field label{display:block;margin-bottom:6px;font-size:.84rem;color:var(--muted)}
+    .field select,.field input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}.btns{display:flex;gap:8px;flex-wrap:wrap}
+    button{border:0;border-radius:12px;padding:10px 14px;cursor:pointer;font-size:.92rem}.btn-primary{background:var(--brand);color:#fff}.btn-secondary{background:#eef2ff;color:#312e81}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{padding:18px}.panel h3{margin:0 0 8px}.sub{color:var(--muted);font-size:.9rem;margin:0;line-height:1.45}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{padding:7px 10px;border-radius:999px;background:var(--soft);color:#1e3a8a;font-size:.82rem}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.metric{padding:16px}.metric .label{font-size:.82rem;color:var(--muted);margin-bottom:8px;line-height:1.35}.metric .value{font-size:1.38rem;font-weight:700;line-height:1.15}
+    .grid-1{display:grid;grid-template-columns:1fr;gap:16px}#chartBar{height:680px}.table-wrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:14px}
+    table{width:100%;min-width:1100px;border-collapse:collapse;background:#fff} thead th{position:sticky;top:0;background:#eff6ff;border-bottom:1px solid var(--line);padding:10px;text-align:left;font-size:.84rem}
+    tbody td{padding:10px;border-bottom:1px solid #edf2f7;font-size:.9rem} tbody tr:hover{background:#f8fbff}.status{padding:12px 14px;border-radius:14px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412}
+    .ok{background:#ecfeff;border-color:#a5f3fc;color:#155e75}.footer-note{font-size:.84rem;color:var(--muted);line-height:1.45} code{background:#eef2ff;padding:1px 6px;border-radius:6px}
     @media (max-width:1200px){.app,.hero,.cards{grid-template-columns:1fr}.sidebar{height:auto;position:relative}}
   </style>
 </head>
@@ -60,77 +30,31 @@ html = """<!DOCTYPE html>
   <aside class="sidebar">
     <div class="brand card">
       <h1>Painel Entorno Urbano — RS</h1>
-      <p>Leitura de <strong>4 CSVs</strong> na pasta <code>data/</code>. A lógica do gráfico ficou mais comparativa, próxima de um painel de consulta e ranking. </p>
+      <p>Versão simplificada para facilitar a leitura. O gráfico principal mostra as <strong>variáveis do recorte selecionado</strong>, com rótulos curtos e percentuais prontos para comparação.</p>
     </div>
 
     <div class="filter">
       <h2>Recorte geográfico</h2>
-      <div class="field">
-        <label for="nivelGeo">Nível geográfico</label>
-        <select id="nivelGeo">
-          <option value="estado">Estado (RS)</option>
-          <option value="corede">COREDE</option>
-          <option value="regional">Regional PT</option>
-          <option value="municipio">Município</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="corede">COREDE</label>
-        <select id="corede"><option value="">Todos</option></select>
-      </div>
-      <div class="field">
-        <label for="regional">Regional PT</label>
-        <select id="regional"><option value="">Todas</option></select>
-      </div>
-      <div class="field">
-        <label for="municipio">Município</label>
-        <select id="municipio"><option value="">Todos</option></select>
-      </div>
+      <div class="field"><label for="nivelGeo">Nível geográfico</label><select id="nivelGeo"><option value="estado">Estado (RS)</option><option value="corede">COREDE</option><option value="regional">Regional PT</option><option value="municipio">Município</option></select></div>
+      <div class="field"><label for="corede">COREDE</label><select id="corede"><option value="">Todos</option></select></div>
+      <div class="field"><label for="regional">Regional PT</label><select id="regional"><option value="">Todas</option></select></div>
+      <div class="field"><label for="municipio">Município</label><select id="municipio"><option value="">Todos</option></select></div>
     </div>
 
     <div class="filter">
       <h2>Indicador</h2>
-      <div class="field">
-        <label for="eixo">Eixo</label>
-        <select id="eixo">
-          <option value="domicilios">Domicílios</option>
-          <option value="moradores">Moradores</option>
-          <option value="faces">Faces</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="grupoVar">Grupo</label>
-        <select id="grupoVar">
-          <option value="">Todos os grupos</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="variavel">Variável</label>
-        <select id="variavel"><option value="">Todas as variáveis do filtro</option></select>
-      </div>
-      <div class="field">
-        <label for="busca">Busca na descrição</label>
-        <input id="busca" type="text" placeholder="Ex.: pavimentada, arborização, calçada" />
-      </div>
-      <div class="btns">
-        <button class="btn-primary" id="btnAplicar">Aplicar filtros</button>
-        <button class="btn-secondary" id="btnLimpar">Limpar</button>
-      </div>
+      <div class="field"><label for="eixo">Eixo</label><select id="eixo"><option value="domicilios">Domicílios</option><option value="moradores">Moradores</option><option value="faces">Faces</option></select></div>
+      <div class="field"><label for="grupoVar">Grupo de variáveis</label><select id="grupoVar"><option value="">Todos os grupos</option></select></div>
+      <div class="field"><label for="modoGrafico">Modo do gráfico</label><select id="modoGrafico"><option value="variaveis">Mostrar variáveis do recorte</option><option value="comparar">Comparar recortes para 1 variável</option></select></div>
+      <div class="field"><label for="variavel">Variável específica</label><select id="variavel"><option value="">Todas as variáveis do filtro</option></select></div>
+      <div class="field"><label for="busca">Busca na descrição</label><input id="busca" type="text" placeholder="Ex.: pavimentada, arborização, calçada" /></div>
+      <div class="btns"><button class="btn-primary" id="btnAplicar">Aplicar filtros</button><button class="btn-secondary" id="btnLimpar">Limpar</button></div>
     </div>
 
     <div class="filter">
       <h2>Saída</h2>
-      <div class="btns">
-        <button class="btn-primary" id="btnCSV">Exportar tabela CSV</button>
-      </div>
-      <div class="chips">
-        <span class="chip">Estado</span>
-        <span class="chip">COREDE</span>
-        <span class="chip">Regional PT</span>
-        <span class="chip">Município</span>
-        <span class="chip">Ranking</span>
-        <span class="chip">Tabela</span>
-      </div>
+      <div class="btns"><button class="btn-primary" id="btnCSV">Exportar tabela CSV</button></div>
+      <div class="chips"><span class="chip">Estado</span><span class="chip">COREDE</span><span class="chip">Regional PT</span><span class="chip">Município</span><span class="chip">Gráfico comparativo</span><span class="chip">Tabela</span></div>
     </div>
   </aside>
 
@@ -140,67 +64,26 @@ html = """<!DOCTYPE html>
     <section class="hero">
       <div class="card panel">
         <h3>Resumo do recorte</h3>
-        <p class="sub">Quando uma variável específica é escolhida, o painel compara o recorte selecionado com referências do RS. Quando nenhuma variável é escolhida, o gráfico mostra um ranking com as variáveis ou localidades filtradas.</p>
-        <div class="chips">
-          <span class="chip" id="chipNivel">Nível: —</span>
-          <span class="chip" id="chipRecorte">Recorte: —</span>
-          <span class="chip" id="chipEixo">Eixo: —</span>
-          <span class="chip" id="chipVar">Variável: —</span>
-        </div>
+        <p class="sub">Os nomes das variáveis foram simplificados no gráfico e na tabela para facilitar a interpretação, mantendo a descrição completa disponível quando necessário.</p>
+        <div class="chips"><span class="chip" id="chipNivel">Nível: —</span><span class="chip" id="chipRecorte">Recorte: —</span><span class="chip" id="chipEixo">Eixo: —</span><span class="chip" id="chipVar">Variável: —</span></div>
       </div>
-      <div class="card panel">
-        <h3>Notas</h3>
-        <p class="footer-note">Nos agregados de COREDE, regional e Estado, o percentual não é média dos municípios: ele resulta da soma dos numeradores e da soma dos denominadores, seguida da divisão.</p>
-      </div>
+      <div class="card panel"><h3>Notas</h3><p class="footer-note">Nos agregados de COREDE, regional e Estado, o percentual não é média dos municípios: ele resulta da soma dos quantitativos e da soma dos totais, seguida da divisão.</p></div>
     </section>
 
     <section class="cards">
-      <div class="card metric">
-        <div class="label" id="labelCard1">Quantidade no critério selecionado</div>
-        <div class="value" id="metricValor">—</div>
-      </div>
-      <div class="card metric">
-        <div class="label" id="labelCard2">Total do recorte para esse eixo</div>
-        <div class="value" id="metricTotal">—</div>
-      </div>
-      <div class="card metric">
-        <div class="label">Percentual no recorte</div>
-        <div class="value" id="metricPct">—</div>
-      </div>
-      <div class="card metric">
-        <div class="label">Itens mostrados no gráfico/tabela</div>
-        <div class="value" id="metricLinhas">—</div>
-      </div>
+      <div class="card metric"><div class="label" id="labelCard1">Quantidade na condição selecionada</div><div class="value" id="metricValor">—</div></div>
+      <div class="card metric"><div class="label" id="labelCard2">Total do recorte nesse eixo</div><div class="value" id="metricTotal">—</div></div>
+      <div class="card metric"><div class="label">Percentual no recorte</div><div class="value" id="metricPct">—</div></div>
+      <div class="card metric"><div class="label">Itens mostrados</div><div class="value" id="metricLinhas">—</div></div>
     </section>
 
-    <section class="grid-1">
-      <div class="card panel">
-        <h3 id="chartTitle">Gráfico principal</h3>
-        <p class="sub" id="chartSub">Visual comparativo do filtro selecionado.</p>
-        <div id="chartBar"></div>
-      </div>
-    </section>
+    <section class="grid-1"><div class="card panel"><h3 id="chartTitle">Gráfico principal</h3><p class="sub" id="chartSub">Visual comparativo do filtro selecionado.</p><div id="chartBar"></div></div></section>
 
     <section class="card panel">
       <h3>Tabela analítica</h3>
       <p class="sub">Resultado pronto para conferência e exportação.</p>
       <div class="table-wrap">
-        <table id="resultTable">
-          <thead>
-            <tr>
-              <th>Nível</th>
-              <th>Recorte</th>
-              <th>Eixo</th>
-              <th>Grupo</th>
-              <th>Variável</th>
-              <th>Descrição</th>
-              <th>Quantidade</th>
-              <th>Total</th>
-              <th>%</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
+        <table id="resultTable"><thead><tr><th>Nível</th><th>Recorte</th><th>Eixo</th><th>Grupo</th><th>Variável</th><th>Rótulo curto</th><th>Descrição completa</th><th>Quantidade</th><th>Total</th><th>%</th></tr></thead><tbody></tbody></table>
       </div>
     </section>
   </main>
@@ -209,471 +92,34 @@ html = """<!DOCTYPE html>
 <script>
 const fmt0 = new Intl.NumberFormat('pt-BR', {maximumFractionDigits:0});
 const fmt2 = new Intl.NumberFormat('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
-
 const store = { estado: [], corede: [], regional: [], municipio: [] };
 const groupOrder = ['Total','Circulação da via','Via pavimentada','Bueiro','Iluminação pública','Ponto de ônibus','Via sinalizada para bicicleta','Calçada','Obstáculo na calçada','Rampa para cadeirante','Arborização'];
-
-function setStatus(msg, ok=false){
-  const box = document.getElementById('statusBox');
-  box.textContent = msg;
-  box.className = ok ? 'status ok' : 'status';
-}
-
-function parseNumber(v){
-  if (v === null || v === undefined || v === '') return NaN;
-  if (typeof v === 'number') return v;
-  const s = String(v).trim();
-  if (!s) return NaN;
-  if (s.includes(',') && /^-?[\\d.]+,\\d+$/.test(s)) return Number(s.replace(/\\./g, '').replace(',', '.'));
-  if (/^-?\\d+(\\.\\d+)?$/.test(s)) return Number(s);
-  return Number(s.replace(/\\./g, '').replace(',', '.'));
-}
-
-function inferGroup(variavel){
-  const n = Number(String(variavel || '').replace(/\\D/g,''));
-  const suf = n % 100;
-  if (suf === 0) return 'Total';
-  if (suf >= 1 && suf <= 5) return 'Circulação da via';
-  if (suf >= 6 && suf <= 8) return 'Via pavimentada';
-  if (suf >= 9 && suf <= 11) return 'Bueiro';
-  if (suf >= 12 && suf <= 14) return 'Iluminação pública';
-  if (suf >= 15 && suf <= 17) return 'Ponto de ônibus';
-  if (suf >= 18 && suf <= 20) return 'Via sinalizada para bicicleta';
-  if (suf >= 21 && suf <= 23) return 'Calçada';
-  if (suf >= 24 && suf <= 26) return 'Obstáculo na calçada';
-  if (suf >= 27 && suf <= 29) return 'Rampa para cadeirante';
-  if (suf >= 30 && suf <= 34) return 'Arborização';
-  return 'Outros';
-}
-
+function setStatus(msg, ok=false){ const box = document.getElementById('statusBox'); box.textContent = msg; box.className = ok ? 'status ok' : 'status'; }
+function parseNumber(v){ if (v===null||v===undefined||v==='') return NaN; if (typeof v==='number') return v; const s=String(v).trim(); if (!s) return NaN; if (s.includes(',') && /^-?[\d.]+,\d+$/.test(s)) return Number(s.replace(/\./g,'').replace(',','.')); if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s); return Number(s.replace(/\./g,'').replace(',','.')); }
+function inferGroup(variavel){ const n=Number(String(variavel||'').replace(/\D/g,'')); const suf=n%100; if(suf===0)return'Total'; if(suf>=1&&suf<=5)return'Circulação da via'; if(suf>=6&&suf<=8)return'Via pavimentada'; if(suf>=9&&suf<=11)return'Bueiro'; if(suf>=12&&suf<=14)return'Iluminação pública'; if(suf>=15&&suf<=17)return'Ponto de ônibus'; if(suf>=18&&suf<=20)return'Via sinalizada para bicicleta'; if(suf>=21&&suf<=23)return'Calçada'; if(suf>=24&&suf<=26)return'Obstáculo na calçada'; if(suf>=27&&suf<=29)return'Rampa para cadeirante'; if(suf>=30&&suf<=34)return'Arborização'; return'Outros'; }
 function beautifyEixo(eixo){ return ({domicilios:'Domicílios', moradores:'Moradores', faces:'Faces'})[eixo] || eixo || ''; }
 function labelNivel(v){ return ({estado:'Estado (RS)', corede:'COREDE', regional:'Regional PT', municipio:'Município'})[v] || v; }
-
-function normalizeRows(rows, level){
-  return rows.map(r => {
-    const out = {...r};
-    out.nivel_geo = level;
-    out.eixo = String(r.eixo || '').trim();
-    out.variavel = String(r.variavel || '').trim();
-    out.descricao = String(r.descricao || '').trim();
-    out.valor = parseNumber(r.valor);
-    out.valor_total = parseNumber(r.valor_total);
-    out.pct = parseNumber(r.pct);
-    out.grupo = inferGroup(out.variavel);
-    if (level === 'municipio') {
-      out.recorte = r.NM_MUN || '';
-      out.corede = r.COREDE || '';
-      out.regional = r['regionais pt'] || '';
-      out.codigo = r.CD_MUN || '';
-    } else if (level === 'corede') {
-      out.recorte = r.COREDE || '';
-      out.corede = r.COREDE || '';
-      out.regional = '';
-      out.codigo = '';
-    } else if (level === 'regional') {
-      out.recorte = r['regionais pt'] || '';
-      out.regional = r['regionais pt'] || '';
-      out.corede = '';
-      out.codigo = '';
-    } else {
-      out.recorte = r.NM_UF || 'Rio Grande do Sul';
-      out.corede = '';
-      out.regional = '';
-      out.codigo = '';
-    }
-    return out;
-  });
-}
-
-async function loadCSV(path, level){
-  const res = await fetch(path);
-  if (!res.ok) throw new Error(`Falha ao carregar ${path}`);
-  const text = await res.text();
-  const parsed = Papa.parse(text, {header:true, skipEmptyLines:true});
-  return normalizeRows(parsed.data, level);
-}
-
+function shortLabel(desc){ const parts=String(desc||'').match(/\[[^\]]+\]/g); if(parts&&parts.length) return parts[parts.length-1].replace(/[\[\]]/g,'').trim(); return String(desc||'').trim(); }
+function normalizeRows(rows, level){ return rows.map(r=>{ const out={...r}; out.nivel_geo=level; out.eixo=String(r.eixo||'').trim(); out.variavel=String(r.variavel||'').trim(); out.descricao=String(r.descricao||'').trim(); out.rotulo_curto=shortLabel(out.descricao); out.valor=parseNumber(r.valor); out.valor_total=parseNumber(r.valor_total); out.pct=parseNumber(r.pct); out.grupo=inferGroup(out.variavel); if(level==='municipio'){ out.recorte=r.NM_MUN||''; out.corede=r.COREDE||''; out.regional=r['regionais pt']||''; out.codigo=r.CD_MUN||''; } else if(level==='corede'){ out.recorte=r.COREDE||''; out.corede=r.COREDE||''; out.regional=''; out.codigo=''; } else if(level==='regional'){ out.recorte=r['regionais pt']||''; out.regional=r['regionais pt']||''; out.corede=''; out.codigo=''; } else { out.recorte=r.NM_UF||'Rio Grande do Sul'; out.corede=''; out.regional=''; out.codigo=''; } return out; }); }
+async function loadCSV(path, level){ const res=await fetch(path); if(!res.ok) throw new Error(`Falha ao carregar ${path}`); const text=await res.text(); const parsed=Papa.parse(text,{header:true,skipEmptyLines:true}); return normalizeRows(parsed.data,level); }
 function uniq(arr){ return [...new Set(arr.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR')); }
 function currentLevel(){ return document.getElementById('nivelGeo').value; }
-function currentDataset(){ return store[currentLevel()] || []; }
-
-function fillSelect(id, values, firstLabel){
-  const sel = document.getElementById(id);
-  const current = sel.value;
-  sel.innerHTML = '';
-  const first = document.createElement('option');
-  first.value = '';
-  first.textContent = firstLabel;
-  sel.appendChild(first);
-  values.forEach(v => {
-    const o = document.createElement('option');
-    o.value = v;
-    o.textContent = v;
-    sel.appendChild(o);
-  });
-  if ([...sel.options].some(o => o.value === current)) sel.value = current;
-}
-
-function updateGeoFilters(){
-  const mun = store.municipio;
-  const coredeVal = document.getElementById('corede').value;
-  const regionalVal = document.getElementById('regional').value;
-  fillSelect('corede', uniq(mun.map(d => d.corede)), 'Todos');
-  fillSelect('regional', uniq(mun.map(d => d.regional)), 'Todas');
-
-  let subset = mun;
-  if (coredeVal) subset = subset.filter(d => d.corede === coredeVal);
-  if (regionalVal) subset = subset.filter(d => d.regional === regionalVal);
-  fillSelect('municipio', uniq(subset.map(d => d.recorte)), 'Todos');
-}
-
-function updateGroupFilter(){
-  const eixo = document.getElementById('eixo').value;
-  const rows = currentDataset().filter(d => d.eixo === eixo);
-  const grupos = uniq(rows.map(d => d.grupo)).sort((a,b)=>groupOrder.indexOf(a)-groupOrder.indexOf(b));
-  fillSelect('grupoVar', grupos, 'Todos os grupos');
-}
-
-function updateVariableFilter(preserveCurrent=true){
-  const eixo = document.getElementById('eixo').value;
-  const grupo = document.getElementById('grupoVar').value;
-  let rows = currentDataset().filter(d => d.eixo === eixo);
-  if (grupo) rows = rows.filter(d => d.grupo === grupo);
-
-  const seen = new Set();
-  const vars = [];
-  rows.forEach(r => {
-    if (!seen.has(r.variavel)) {
-      seen.add(r.variavel);
-      vars.push({value:r.variavel, label:`${r.variavel} — ${r.descricao}`});
-    }
-  });
-
-  const sel = document.getElementById('variavel');
-  const oldVal = sel.value;
-  sel.innerHTML = '<option value="">Todas as variáveis do filtro</option>';
-  vars.forEach(v => {
-    const o = document.createElement('option');
-    o.value = v.value;
-    o.textContent = v.label;
-    sel.appendChild(o);
-  });
-
-  if (preserveCurrent && [...sel.options].some(o => o.value === oldVal)) sel.value = oldVal;
-  else sel.value = '';
-}
-
-function filterRows(){
-  const nivel = currentLevel();
-  const eixo = document.getElementById('eixo').value;
-  const grupo = document.getElementById('grupoVar').value;
-  const variavel = document.getElementById('variavel').value;
-  const busca = document.getElementById('busca').value.trim().toLowerCase();
-  const corede = document.getElementById('corede').value;
-  const regional = document.getElementById('regional').value;
-  const municipio = document.getElementById('municipio').value;
-
-  let rows = currentDataset().filter(d => d.eixo === eixo);
-
-  if (nivel === 'municipio') {
-    if (corede) rows = rows.filter(d => d.corede === corede);
-    if (regional) rows = rows.filter(d => d.regional === regional);
-    if (municipio) rows = rows.filter(d => d.recorte === municipio);
-  } else if (nivel === 'corede') {
-    if (corede) rows = rows.filter(d => d.recorte === corede);
-  } else if (nivel === 'regional') {
-    if (regional) rows = rows.filter(d => d.recorte === regional);
-  }
-
-  if (grupo) rows = rows.filter(d => d.grupo === grupo);
-  if (variavel) rows = rows.filter(d => d.variavel === variavel);
-  if (busca) rows = rows.filter(d => d.descricao.toLowerCase().includes(busca));
-
-  rows.sort((a,b) => (b.pct||0) - (a.pct||0));
-  return rows;
-}
-
-function getStateReference(eixo, variavel){
-  return store.estado.find(d => d.eixo === eixo && d.variavel === variavel);
-}
-
-function avgBy(arr, key){
-  const vals = arr.map(d => Number(d[key])).filter(v => !isNaN(v));
-  if (!vals.length) return NaN;
-  return vals.reduce((a,b)=>a+b,0)/vals.length;
-}
-
-function buildChartRows(filteredRows){
-  const nivel = currentLevel();
-  const eixo = document.getElementById('eixo').value;
-  const variavel = document.getElementById('variavel').value;
-
-  if (!variavel) {
-    const rows = filteredRows.slice(0, 20).map(r => ({
-      label: r.recorte || r.variavel,
-      pct: r.pct,
-      descricao: r.descricao
-    }));
-    return {
-      title: 'Ranking do filtro selecionado',
-      subtitle: 'Top resultados do recorte atual.',
-      rows
-    };
-  }
-
-  if (filteredRows.length > 1) {
-    const rows = filteredRows.slice(0, 20).map(r => ({
-      label: r.recorte,
-      pct: r.pct,
-      descricao: r.descricao
-    }));
-    return {
-      title: 'Comparação entre recortes',
-      subtitle: 'Comparativo do percentual da variável nos recortes filtrados.',
-      rows
-    };
-  }
-
-  const one = filteredRows[0];
-  if (!one) return { title:'Sem dados', subtitle:'', rows:[] };
-
-  const rows = [{ label: one.recorte, pct: one.pct, descricao: one.descricao }];
-  const rs = getStateReference(eixo, variavel);
-  if (rs && rs.recorte !== one.recorte) rows.push({ label: 'Rio Grande do Sul', pct: rs.pct, descricao: rs.descricao });
-
-  if (nivel === 'municipio') {
-    const sameCorede = store.corede.find(d => d.eixo === eixo && d.variavel === variavel && d.recorte === one.corede);
-    const sameRegional = store.regional.find(d => d.eixo === eixo && d.variavel === variavel && d.recorte === one.regional);
-    if (sameCorede) rows.push({ label: `COREDE: ${sameCorede.recorte}`, pct: sameCorede.pct, descricao: sameCorede.descricao });
-    if (sameRegional) rows.push({ label: `Regional: ${sameRegional.recorte}`, pct: sameRegional.pct, descricao: sameRegional.descricao });
-    return {
-      title: 'Comparação do município com referências',
-      subtitle: 'Município comparado com COREDE, regional e RS.',
-      rows
-    };
-  }
-
-  if (nivel === 'corede') {
-    const mediaCorede = avgBy(store.corede.filter(d => d.eixo === eixo && d.variavel === variavel), 'pct');
-    if (!isNaN(mediaCorede)) rows.push({ label: 'Média dos COREDEs', pct: mediaCorede, descricao: one.descricao });
-    return {
-      title: 'Comparação do COREDE com referências',
-      subtitle: 'COREDE comparado com a média dos COREDEs e com o RS.',
-      rows
-    };
-  }
-
-  if (nivel === 'regional') {
-    const mediaRegional = avgBy(store.regional.filter(d => d.eixo === eixo && d.variavel === variavel), 'pct');
-    if (!isNaN(mediaRegional)) rows.push({ label: 'Média das regionais', pct: mediaRegional, descricao: one.descricao });
-    return {
-      title: 'Comparação da regional com referências',
-      subtitle: 'Regional comparada com a média das regionais e com o RS.',
-      rows
-    };
-  }
-
-  const coredesVar = store.corede.filter(d => d.eixo === eixo && d.variavel === variavel).sort((a,b)=>b.pct-a.pct).slice(0,12);
-  const outRows = [{ label: 'Rio Grande do Sul', pct: one.pct, descricao: one.descricao }].concat(
-    coredesVar.map(d => ({ label: d.recorte, pct: d.pct, descricao: d.descricao }))
-  );
-  return {
-    title: 'Comparação do RS com os COREDEs',
-    subtitle: 'Estado e principais COREDEs para a variável selecionada.',
-    rows: outRows
-  };
-}
-
-function updateCards(rows){
-  const eixo = document.getElementById('eixo').value;
-  const eixoNome = beautifyEixo(eixo).toLowerCase();
-  document.getElementById('labelCard1').textContent = `Quantidade de ${eixoNome} na condição selecionada`;
-  document.getElementById('labelCard2').textContent = `Total de ${eixoNome} no recorte`;
-
-  document.getElementById('metricLinhas').textContent = fmt0.format(rows.length);
-  document.getElementById('chipNivel').textContent = `Nível: ${labelNivel(currentLevel())}`;
-  document.getElementById('chipEixo').textContent = `Eixo: ${beautifyEixo(eixo)}`;
-  document.getElementById('chipVar').textContent = `Variável: ${document.getElementById('variavel').value || 'todas do filtro'}`;
-
-  if (!rows.length) {
-    document.getElementById('metricValor').textContent = '—';
-    document.getElementById('metricTotal').textContent = '—';
-    document.getElementById('metricPct').textContent = '—';
-    document.getElementById('chipRecorte').textContent = 'Recorte: —';
-    return;
-  }
-
-  const agg = rows.reduce((acc, r) => {
-    acc.valor += Number(r.valor)||0;
-    acc.total += Number(r.valor_total)||0;
-    return acc;
-  }, {valor:0,total:0});
-
-  const pct = agg.total ? (agg.valor / agg.total) * 100 : NaN;
-  document.getElementById('metricValor').textContent = fmt0.format(agg.valor);
-  document.getElementById('metricTotal').textContent = fmt0.format(agg.total);
-  document.getElementById('metricPct').textContent = isNaN(pct) ? '—' : `${fmt2.format(pct)}%`;
-
-  const recortes = uniq(rows.map(r => r.recorte));
-  document.getElementById('chipRecorte').textContent = `Recorte: ${recortes.length === 1 ? recortes[0] : recortes.length + ' itens'}`;
-}
-
-function drawBar(filteredRows){
-  const chartData = buildChartRows(filteredRows);
-  document.getElementById('chartTitle').textContent = chartData.title;
-  document.getElementById('chartSub').textContent = chartData.subtitle;
-
-  Plotly.newPlot('chartBar', [{
-    x: chartData.rows.map(d => d.pct),
-    y: chartData.rows.map(d => d.label),
-    type: 'bar',
-    orientation: 'h',
-    text: chartData.rows.map(d => `${fmt2.format(d.pct)}%`),
-    textposition: 'auto',
-    hovertemplate: '%{y}<br>%{x:.2f}%<extra></extra>'
-  }], {
-    margin:{t:30,r:40,b:60,l:240},
-    xaxis:{title:'Percentual', ticksuffix:'%', automargin:true},
-    yaxis:{automargin:true, autorange:'reversed'},
-    height: Math.max(420, 70 + chartData.rows.length * 32)
-  }, {responsive:true});
-}
-
-function fillTable(rows){
-  const tbody = document.querySelector('#resultTable tbody');
-  tbody.innerHTML = '';
-  rows.forEach(r => {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>${labelNivel(r.nivel_geo)}</td>
-      <td>${r.recorte || ''}</td>
-      <td>${beautifyEixo(r.eixo)}</td>
-      <td>${r.grupo}</td>
-      <td>${r.variavel}</td>
-      <td>${r.descricao}</td>
-      <td>${fmt0.format(r.valor)}</td>
-      <td>${fmt0.format(r.valor_total)}</td>
-      <td>${fmt2.format(r.pct)}%</td>
-    `;
-    tbody.appendChild(tr);
-  });
-}
-
-function exportCurrentCSV(){
-  const rows = filterRows();
-  const cols = ['nivel_geo','recorte','eixo','grupo','variavel','descricao','valor','valor_total','pct_percentual'];
-  const sep = ';';
-  const header = cols.join(sep);
-
-  const lines = rows.map(r => {
-    const obj = {
-      nivel_geo: labelNivel(r.nivel_geo),
-      recorte: r.recorte || '',
-      eixo: beautifyEixo(r.eixo),
-      grupo: r.grupo,
-      variavel: r.variavel,
-      descricao: r.descricao,
-      valor: fmt0.format(r.valor),
-      valor_total: fmt0.format(r.valor_total),
-      pct_percentual: fmt2.format(r.pct)
-    };
-    return cols.map(c => {
-      const v = String(obj[c] ?? '');
-      return (v.includes(sep) || v.includes('\"')) ? `\"${v.replaceAll('\"','\"\"')}\"` : v;
-    }).join(sep);
-  });
-
-  const blob = new Blob([header + '\\n' + lines.join('\\n')], {type:'text/csv;charset=utf-8;'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'painel_entorno_rs_tabela.csv';
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function applyFilters(){
-  const rows = filterRows();
-  updateCards(rows);
-  drawBar(rows);
-  fillTable(rows);
-}
-
-function resetFilters(){
-  document.getElementById('nivelGeo').value = 'estado';
-  document.getElementById('corede').value = '';
-  document.getElementById('regional').value = '';
-  document.getElementById('municipio').value = '';
-  document.getElementById('eixo').value = 'domicilios';
-  document.getElementById('grupoVar').value = '';
-  document.getElementById('busca').value = '';
-  updateGeoFilters();
-  updateGroupFilter();
-  updateVariableFilter(false);
-  document.getElementById('variavel').value = '';
-  applyFilters();
-}
-
-async function init(){
-  try {
-    const [mun, cor, reg, est] = await Promise.all([
-      loadCSV('data/municipios_pct.csv', 'municipio'),
-      loadCSV('data/coredes_pct.csv', 'corede'),
-      loadCSV('data/regionais_pct.csv', 'regional'),
-      loadCSV('data/estado_pct.csv', 'estado')
-    ]);
-    store.municipio = mun;
-    store.corede = cor;
-    store.regional = reg;
-    store.estado = est;
-
-    updateGeoFilters();
-    updateGroupFilter();
-    updateVariableFilter(false);
-    applyFilters();
-    setStatus('Arquivos carregados com sucesso.', true);
-  } catch (err) {
-    console.error(err);
-    setStatus('Não foi possível carregar os CSVs em data/. Confere se os 4 arquivos estão no mesmo repositório, dentro da pasta data.');
-  }
-
-  document.getElementById('nivelGeo').addEventListener('change', () => {
-    updateGeoFilters();
-    updateGroupFilter();
-    updateVariableFilter(false);
-    applyFilters();
-  });
-  document.getElementById('corede').addEventListener('change', () => {
-    updateGeoFilters();
-    applyFilters();
-  });
-  document.getElementById('regional').addEventListener('change', () => {
-    updateGeoFilters();
-    applyFilters();
-  });
-  document.getElementById('municipio').addEventListener('change', applyFilters);
-  document.getElementById('eixo').addEventListener('change', () => {
-    updateGroupFilter();
-    updateVariableFilter(false);
-    applyFilters();
-  });
-  document.getElementById('grupoVar').addEventListener('change', () => {
-    updateVariableFilter(false);
-    applyFilters();
-  });
-  document.getElementById('variavel').addEventListener('change', applyFilters);
-  document.getElementById('busca').addEventListener('input', applyFilters);
-  document.getElementById('btnAplicar').addEventListener('click', applyFilters);
-  document.getElementById('btnLimpar').addEventListener('click', resetFilters);
-  document.getElementById('btnCSV').addEventListener('click', exportCurrentCSV);
-}
-
+function currentDataset(){ return store[currentLevel()]||[]; }
+function fillSelect(id, values, firstLabel){ const sel=document.getElementById(id); const current=sel.value; sel.innerHTML=''; const first=document.createElement('option'); first.value=''; first.textContent=firstLabel; sel.appendChild(first); values.forEach(v=>{ const o=document.createElement('option'); o.value=v; o.textContent=v; sel.appendChild(o); }); if([...sel.options].some(o=>o.value===current)) sel.value=current; }
+function updateGeoFilters(){ const mun=store.municipio; const coredeVal=document.getElementById('corede').value; const regionalVal=document.getElementById('regional').value; fillSelect('corede', uniq(mun.map(d=>d.corede)), 'Todos'); fillSelect('regional', uniq(mun.map(d=>d.regional)), 'Todas'); let subset=mun; if(coredeVal) subset=subset.filter(d=>d.corede===coredeVal); if(regionalVal) subset=subset.filter(d=>d.regional===regionalVal); fillSelect('municipio', uniq(subset.map(d=>d.recorte)), 'Todos'); }
+function updateGroupFilter(){ const eixo=document.getElementById('eixo').value; const rows=currentDataset().filter(d=>d.eixo===eixo); const grupos=uniq(rows.map(d=>d.grupo)).sort((a,b)=>groupOrder.indexOf(a)-groupOrder.indexOf(b)); fillSelect('grupoVar', grupos, 'Todos os grupos'); }
+function updateVariableFilter(preserveCurrent=true){ const eixo=document.getElementById('eixo').value; const grupo=document.getElementById('grupoVar').value; let rows=currentDataset().filter(d=>d.eixo===eixo); if(grupo) rows=rows.filter(d=>d.grupo===grupo); const seen=new Set(); const vars=[]; rows.forEach(r=>{ if(!seen.has(r.variavel)){ seen.add(r.variavel); vars.push({value:r.variavel,label:`${r.variavel} — ${r.rotulo_curto}`}); } }); const sel=document.getElementById('variavel'); const oldVal=sel.value; sel.innerHTML='<option value="">Todas as variáveis do filtro</option>'; vars.forEach(v=>{ const o=document.createElement('option'); o.value=v.value; o.textContent=v.label; sel.appendChild(o); }); if(preserveCurrent&&[...sel.options].some(o=>o.value===oldVal)) sel.value=oldVal; else sel.value=''; }
+function filterRows(){ const nivel=currentLevel(); const eixo=document.getElementById('eixo').value; const grupo=document.getElementById('grupoVar').value; const variavel=document.getElementById('variavel').value; const busca=document.getElementById('busca').value.trim().toLowerCase(); const corede=document.getElementById('corede').value; const regional=document.getElementById('regional').value; const municipio=document.getElementById('municipio').value; let rows=currentDataset().filter(d=>d.eixo===eixo); if(nivel==='municipio'){ if(corede) rows=rows.filter(d=>d.corede===corede); if(regional) rows=rows.filter(d=>d.regional===regional); if(municipio) rows=rows.filter(d=>d.recorte===municipio); } else if(nivel==='corede'){ if(corede) rows=rows.filter(d=>d.recorte===corede); } else if(nivel==='regional'){ if(regional) rows=rows.filter(d=>d.recorte===regional); } if(grupo) rows=rows.filter(d=>d.grupo===grupo); if(variavel) rows=rows.filter(d=>d.variavel===variavel); if(busca) rows=rows.filter(d=>d.descricao.toLowerCase().includes(busca)||d.rotulo_curto.toLowerCase().includes(busca)); rows.sort((a,b)=>(b.pct||0)-(a.pct||0)); return rows; }
+function getReferenceRows(eixo, variavel, one){ const refs=[]; const rs=store.estado.find(d=>d.eixo===eixo&&d.variavel===variavel); if(rs&&rs.recorte!==one.recorte) refs.push({label:'Rio Grande do Sul',pct:rs.pct}); if(one.nivel_geo==='municipio'){ const c=store.corede.find(d=>d.eixo===eixo&&d.variavel===variavel&&d.recorte===one.corede); const r=store.regional.find(d=>d.eixo===eixo&&d.variavel===variavel&&d.recorte===one.regional); if(c) refs.push({label:`COREDE: ${c.recorte}`,pct:c.pct}); if(r) refs.push({label:`Regional: ${r.recorte}`,pct:r.pct}); } else if(one.nivel_geo==='corede'){ const vals=store.corede.filter(d=>d.eixo===eixo&&d.variavel===variavel).map(d=>d.pct).filter(v=>!isNaN(v)); if(vals.length) refs.push({label:'Média dos COREDEs',pct:vals.reduce((a,b)=>a+b,0)/vals.length}); } else if(one.nivel_geo==='regional'){ const vals=store.regional.filter(d=>d.eixo===eixo&&d.variavel===variavel).map(d=>d.pct).filter(v=>!isNaN(v)); if(vals.length) refs.push({label:'Média das regionais',pct:vals.reduce((a,b)=>a+b,0)/vals.length}); } return refs; }
+function buildChartRows(filteredRows){ const modo=document.getElementById('modoGrafico').value; const eixo=document.getElementById('eixo').value; const variavel=document.getElementById('variavel').value; if(modo==='comparar'&&variavel){ if(filteredRows.length>1){ return {title:'Comparação entre recortes',subtitle:'Comparativo do percentual da variável nos recortes filtrados.',rows:filteredRows.slice(0,20).map(r=>({label:r.recorte,pct:r.pct}))}; } const one=filteredRows[0]; if(!one) return {title:'Sem dados',subtitle:'',rows:[]}; return {title:'Comparação com referências',subtitle:'Recorte selecionado comparado com referências territoriais.',rows:[{label:one.recorte,pct:one.pct},...getReferenceRows(eixo,variavel,one)]}; } return {title:'Variáveis do recorte selecionado',subtitle:'Comparação entre as variáveis do recorte atual.',rows:filteredRows.slice(0,24).map(r=>({label:r.rotulo_curto,pct:r.pct}))}; }
+function updateCards(rows){ const eixo=document.getElementById('eixo').value; const eixoNome=beautifyEixo(eixo).toLowerCase(); document.getElementById('labelCard1').textContent=`Quantidade de ${eixoNome} na condição selecionada`; document.getElementById('labelCard2').textContent=`Total de ${eixoNome} no recorte`; document.getElementById('metricLinhas').textContent=fmt0.format(rows.length); document.getElementById('chipNivel').textContent=`Nível: ${labelNivel(currentLevel())}`; document.getElementById('chipEixo').textContent=`Eixo: ${beautifyEixo(eixo)}`; document.getElementById('chipVar').textContent=`Variável: ${document.getElementById('variavel').value||'todas do filtro'}`; if(!rows.length){ document.getElementById('metricValor').textContent='—'; document.getElementById('metricTotal').textContent='—'; document.getElementById('metricPct').textContent='—'; document.getElementById('chipRecorte').textContent='Recorte: —'; return; } const agg=rows.reduce((acc,r)=>{ acc.valor+=Number(r.valor)||0; acc.total+=Number(r.valor_total)||0; return acc; },{valor:0,total:0}); const pct=agg.total?(agg.valor/agg.total)*100:NaN; document.getElementById('metricValor').textContent=fmt0.format(agg.valor); document.getElementById('metricTotal').textContent=fmt0.format(agg.total); document.getElementById('metricPct').textContent=isNaN(pct)?'—':`${fmt2.format(pct)}%`; const recortes=uniq(rows.map(r=>r.recorte)); document.getElementById('chipRecorte').textContent=`Recorte: ${recortes.length===1?recortes[0]:recortes.length+' itens'}`; }
+function drawBar(filteredRows){ const chartData=buildChartRows(filteredRows); document.getElementById('chartTitle').textContent=chartData.title; document.getElementById('chartSub').textContent=chartData.subtitle; Plotly.newPlot('chartBar',[{ x:chartData.rows.map(d=>d.pct), y:chartData.rows.map(d=>d.label), type:'bar', orientation:'h', text:chartData.rows.map(d=>`${fmt2.format(d.pct)}%`), textposition:'auto', hovertemplate:'%{y}<br>%{x:.2f}%<extra></extra>' }],{ margin:{t:30,r:40,b:60,l:320}, xaxis:{title:'Percentual',ticksuffix:'%',automargin:true}, yaxis:{automargin:true,autorange:'reversed'}, height:Math.max(460,80+chartData.rows.length*34) },{responsive:true}); }
+function fillTable(rows){ const tbody=document.querySelector('#resultTable tbody'); tbody.innerHTML=''; rows.forEach(r=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${labelNivel(r.nivel_geo)}</td><td>${r.recorte||''}</td><td>${beautifyEixo(r.eixo)}</td><td>${r.grupo}</td><td>${r.variavel}</td><td>${r.rotulo_curto}</td><td>${r.descricao}</td><td>${fmt0.format(r.valor)}</td><td>${fmt0.format(r.valor_total)}</td><td>${fmt2.format(r.pct)}%</td>`; tbody.appendChild(tr); }); }
+function exportCurrentCSV(){ const rows=filterRows(); const cols=['nivel_geo','recorte','eixo','grupo','variavel','rotulo_curto','descricao','valor','valor_total','pct_percentual']; const sep=';'; const header=cols.join(sep); const lines=rows.map(r=>{ const obj={ nivel_geo:labelNivel(r.nivel_geo), recorte:r.recorte||'', eixo:beautifyEixo(r.eixo), grupo:r.grupo, variavel:r.variavel, rotulo_curto:r.rotulo_curto, descricao:r.descricao, valor:fmt0.format(r.valor), valor_total:fmt0.format(r.valor_total), pct_percentual:fmt2.format(r.pct)}; return cols.map(c=>{ const v=String(obj[c]??''); return (v.includes(sep)||v.includes('"'))?`"${v.replaceAll('"','""')}"`:v; }).join(sep); }); const blob=new Blob([header+'\n'+lines.join('\n')],{type:'text/csv;charset=utf-8;'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='painel_entorno_rs_tabela.csv'; a.click(); URL.revokeObjectURL(url); }
+function applyFilters(){ const rows=filterRows(); updateCards(rows); drawBar(rows); fillTable(rows); }
+function resetFilters(){ document.getElementById('nivelGeo').value='estado'; document.getElementById('corede').value=''; document.getElementById('regional').value=''; document.getElementById('municipio').value=''; document.getElementById('eixo').value='domicilios'; document.getElementById('grupoVar').value=''; document.getElementById('modoGrafico').value='variaveis'; document.getElementById('busca').value=''; updateGeoFilters(); updateGroupFilter(); updateVariableFilter(false); document.getElementById('variavel').value=''; applyFilters(); }
+async function init(){ try{ const [mun,cor,reg,est]=await Promise.all([ loadCSV('data/municipios_pct.csv','municipio'), loadCSV('data/coredes_pct.csv','corede'), loadCSV('data/regionais_pct.csv','regional'), loadCSV('data/estado_pct.csv','estado') ]); store.municipio=mun; store.corede=cor; store.regional=reg; store.estado=est; updateGeoFilters(); updateGroupFilter(); updateVariableFilter(false); applyFilters(); setStatus('Arquivos carregados com sucesso.',true); }catch(err){ console.error(err); setStatus('Não foi possível carregar os CSVs em data/. Confere se os 4 arquivos estão no mesmo repositório, dentro da pasta data.'); } document.getElementById('nivelGeo').addEventListener('change',()=>{ updateGeoFilters(); updateGroupFilter(); updateVariableFilter(false); applyFilters(); }); document.getElementById('corede').addEventListener('change',()=>{ updateGeoFilters(); applyFilters(); }); document.getElementById('regional').addEventListener('change',()=>{ updateGeoFilters(); applyFilters(); }); document.getElementById('municipio').addEventListener('change',applyFilters); document.getElementById('eixo').addEventListener('change',()=>{ updateGroupFilter(); updateVariableFilter(false); applyFilters(); }); document.getElementById('grupoVar').addEventListener('change',()=>{ updateVariableFilter(false); applyFilters(); }); document.getElementById('modoGrafico').addEventListener('change',applyFilters); document.getElementById('variavel').addEventListener('change',applyFilters); document.getElementById('busca').addEventListener('input',applyFilters); document.getElementById('btnAplicar').addEventListener('click',applyFilters); document.getElementById('btnLimpar').addEventListener('click',resetFilters); document.getElementById('btnCSV').addEventListener('click',exportCurrentCSV); }
 init();
 </script>
 </body>
 </html>
-"""
-
-out = Path('/mnt/data/index_entorno_rs_v3.html')
-out.write_text(html, encoding='utf-8')
-print(f'Arquivo criado: {out}')
