@@ -9,7 +9,7 @@
   <style>
     :root{
       --bg:#f5f7fb; --card:#fff; --ink:#1f2937; --muted:#6b7280; --line:#dbe3ef;
-      --brand:#1d4ed8; --brand-2:#2563eb; --soft:#dbeafe; --shadow:0 12px 30px rgba(15,23,42,.08);
+      --brand:#1d4ed8; --soft:#dbeafe; --shadow:0 12px 30px rgba(15,23,42,.08);
     }
     *{box-sizing:border-box}
     body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
@@ -38,9 +38,9 @@
     .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
     .metric{padding:16px}
     .metric .label{font-size:.82rem;color:var(--muted);margin-bottom:8px}
-    .metric .value{font-size:1.5rem;font-weight:700}
-    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    #chartBar,#chartComp{height:420px}
+    .metric .value{font-size:1.45rem;font-weight:700;line-height:1.15}
+    .grid-1{display:grid;grid-template-columns:1fr;gap:16px}
+    #chartBar{height:580px}
     .table-wrap{overflow:auto;max-height:480px;border:1px solid var(--line);border-radius:14px}
     table{width:100%;min-width:980px;border-collapse:collapse;background:#fff}
     thead th{position:sticky;top:0;background:#eff6ff;border-bottom:1px solid var(--line);padding:10px;text-align:left;font-size:.84rem}
@@ -49,7 +49,8 @@
     .status{padding:12px 14px;border-radius:14px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412}
     .ok{background:#ecfeff;border-color:#a5f3fc;color:#155e75}
     .footer-note{font-size:.84rem;color:var(--muted);line-height:1.45}
-    @media (max-width:1200px){.app,.hero,.grid-2,.cards{grid-template-columns:1fr}.sidebar{height:auto;position:relative}}
+    code{background:#eef2ff;padding:1px 6px;border-radius:6px}
+    @media (max-width:1200px){.app,.hero,.cards{grid-template-columns:1fr}.sidebar{height:auto;position:relative}}
   </style>
 </head>
 <body>
@@ -57,7 +58,7 @@
   <aside class="sidebar">
     <div class="brand card">
       <h1>Painel Entorno Urbano — RS</h1>
-      <p>Leitura de <strong>4 CSVs</strong> na pasta <code>data/</code>: municípios, COREDEs, regionais e Estado. O percentual é calculado a partir dos numeradores e denominadores já preparados na base.</p>
+      <p>Leitura de <strong>4 CSVs</strong> na pasta <code>data/</code>: municípios, COREDEs, regionais e Estado.</p>
     </div>
 
     <div class="filter">
@@ -137,7 +138,7 @@
     <section class="hero">
       <div class="card panel">
         <h3>Resumo do recorte</h3>
-        <p class="sub">O painel usa as bases já filtradas para o RS e agrega corretamente os percentuais nos níveis territoriais.</p>
+        <p class="sub">O percentual mostrado é sempre calculado como numerador ÷ denominador do mesmo eixo.</p>
         <div class="chips">
           <span class="chip" id="chipNivel">Nível: —</span>
           <span class="chip" id="chipRecorte">Recorte: —</span>
@@ -147,39 +148,34 @@
       </div>
       <div class="card panel">
         <h3>Notas</h3>
-        <p class="footer-note">Nos agregados de COREDE, regional e Estado, o percentual não é média dos municípios: ele resulta da soma dos <em>valores</em> e da soma dos <em>totais</em>, seguida da divisão.</p>
+        <p class="footer-note">Nos agregados de COREDE, regional e Estado, o percentual não é média dos municípios: ele resulta da soma dos numeradores e da soma dos denominadores, seguida da divisão.</p>
       </div>
     </section>
 
     <section class="cards">
       <div class="card metric">
-        <div class="label">Valor</div>
+        <div class="label">Numerador agregado</div>
         <div class="value" id="metricValor">—</div>
       </div>
       <div class="card metric">
-        <div class="label">Valor total</div>
+        <div class="label">Denominador do eixo</div>
         <div class="value" id="metricTotal">—</div>
       </div>
       <div class="card metric">
-        <div class="label">Percentual</div>
+        <div class="label">Percentual da variável</div>
         <div class="value" id="metricPct">—</div>
       </div>
       <div class="card metric">
-        <div class="label">Linhas exibidas</div>
+        <div class="label">Itens exibidos</div>
         <div class="value" id="metricLinhas">—</div>
       </div>
     </section>
 
-    <section class="grid-2">
+    <section class="grid-1">
       <div class="card panel">
         <h3>Gráfico principal</h3>
         <p class="sub">Comparação do percentual no nível geográfico selecionado.</p>
         <div id="chartBar"></div>
-      </div>
-      <div class="card panel">
-        <h3>Composição do bloco</h3>
-        <p class="sub">Distribuição das categorias do grupo da variável selecionada, no mesmo recorte.</p>
-        <div id="chartComp"></div>
       </div>
     </section>
 
@@ -196,8 +192,8 @@
               <th>Grupo</th>
               <th>Variável</th>
               <th>Descrição</th>
-              <th>Valor</th>
-              <th>Total</th>
+              <th>Numerador</th>
+              <th>Denominador</th>
               <th>%</th>
             </tr>
           </thead>
@@ -242,7 +238,15 @@ function setStatus(msg, ok=false){
 function parseNumber(v){
   if (v === null || v === undefined || v === '') return NaN;
   if (typeof v === 'number') return v;
-  return Number(String(v).replace(/\./g,'').replace(',', '.'));
+  const s = String(v).trim();
+  if (!s) return NaN;
+  if (s.includes(',') && /^-?[\d.]+,\d+$/.test(s)) {
+    return Number(s.replace(/\./g, '').replace(',', '.'));
+  }
+  if (/^-?\d+(\.\d+)?$/.test(s)) {
+    return Number(s);
+  }
+  return Number(s.replace(/\./g, '').replace(',', '.'));
 }
 
 function inferGroup(row){
@@ -421,27 +425,6 @@ function filterRows(){
   return rows;
 }
 
-function getGroupRowsForComposition(baseRows){
-  if (!baseRows.length) return [];
-  const nivel = currentLevel();
-  const eixo = document.getElementById('eixo').value;
-  const variavel = document.getElementById('variavel').value;
-  const target = baseRows[0];
-  const group = inferGroup({variavel});
-  let rows = store[nivel].filter(d => d.eixo === eixo && d.grupo === group);
-
-  if (nivel === 'municipio') {
-    if (target.corede) rows = rows.filter(d => d.corede === target.corede || target.recorte === d.recorte);
-    if (target.regional) rows = rows.filter(d => d.regional === target.regional || target.recorte === d.recorte);
-    if (target.recorte) rows = rows.filter(d => d.recorte === target.recorte);
-  } else {
-    rows = rows.filter(d => d.recorte === target.recorte);
-  }
-
-  rows.sort((a,b)=>a.variavel.localeCompare(b.variavel,'pt-BR'));
-  return rows;
-}
-
 function updateCards(rows){
   const first = rows[0];
   document.getElementById('metricLinhas').textContent = fmt0.format(rows.length);
@@ -462,7 +445,9 @@ function updateCards(rows){
     acc.valor_total += Number(r.valor_total)||0;
     return acc;
   }, {valor:0, valor_total:0});
+
   const pct = aggregate.valor_total ? (aggregate.valor / aggregate.valor_total) * 100 : NaN;
+
   document.getElementById('metricValor').textContent = fmt0.format(aggregate.valor);
   document.getElementById('metricTotal').textContent = fmt0.format(aggregate.valor_total);
   document.getElementById('metricPct').textContent = isNaN(pct) ? '—' : `${fmt2.format(pct)}%`;
@@ -478,35 +463,20 @@ function drawBar(rows){
   if (currentLevel() === 'municipio' && !document.getElementById('municipio').value && plotRows.length > 25) {
     plotRows = plotRows.slice(0,25);
   }
+
   Plotly.newPlot('chartBar', [{
     x: plotRows.map(d => d.recorte),
     y: plotRows.map(d => d.pct),
     type: 'bar',
+    text: plotRows.map(d => `${fmt2.format(d.pct)}%`),
+    textposition: 'outside',
+    cliponaxis: false,
     hovertemplate: '%{x}<br>%{y:.2f}%<extra></extra>'
   }], {
-    margin:{t:20,r:10,b:120,l:60},
-    yaxis:{title:'Percentual',ticksuffix:'%'},
-    xaxis:{tickangle:-35},
+    margin:{t:50,r:35,b:180,l:80},
+    yaxis:{title:'Percentual',ticksuffix:'%',automargin:true},
+    xaxis:{tickangle:-35,automargin:true},
     title: plotRows.length ? '' : 'Sem dados para o filtro selecionado'
-  }, {responsive:true});
-}
-
-function shortLabel(desc){
-  const parts = desc.match(/\[[^\]]+\]/g);
-  return parts && parts.length ? parts[parts.length-1].replace(/\[|\]/g,'') : desc;
-}
-
-function drawComposition(rows){
-  const comp = getGroupRowsForComposition(rows);
-  Plotly.newPlot('chartComp', [{
-    labels: comp.map(d => shortLabel(d.descricao)),
-    values: comp.map(d => d.valor),
-    type:'pie',
-    hole:.55,
-    textinfo:'label+percent'
-  }], {
-    margin:{t:20,r:20,b:20,l:20},
-    showlegend:true
   }, {responsive:true});
 }
 
@@ -553,7 +523,6 @@ function applyFilters(){
   const rows = filterRows();
   updateCards(rows);
   drawBar(rows);
-  drawComposition(rows);
   fillTable(rows);
 }
 
